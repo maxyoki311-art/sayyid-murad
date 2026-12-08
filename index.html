@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1e293b">
+    <title>سيد مراد — فلافل وانت ماشي</title>
+    <style>
+        :root {
+            --bg: #f4f6f8;
+            --card: #ffffff;
+            --soft: #eef2f6;
+            --header-bg: #1e293b;
+            --header-sub: #334155;
+            --amber: #d97706;
+            --amber-dark: #b45309;
+            --amber-soft: #fef9ec;
+            --green: #15803d;
+            --green-soft: #f0fdf4;
+            --green-line: #bbf7d0;
+            --red: #b91c1c;
+            --red-soft: #fef2f2;
+            --red-line: #fecaca;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --radius: 16px;
+            --font: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 14px 14px 80px;
+            line-height: 1.55;
+        }
+
+        .app {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        button:active {
+            transform: scale(0.985);
+        }
+
+        .top-banner {
+            background: linear-gradient(135deg, var(--header-bg), var(--header-sub));
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 14px;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+        }
+
+        .banner-top-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-frame {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            background: #ffffff;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-frame svg {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+
+        .brand-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .brand-tag {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #fcd34d;
+        }
+
+        .brand-owner {
+            font-size: 25px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .save-badge {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #bbf7d0;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .banner-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-top {
+            min-height: 44px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-top:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .summary-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .sum-card-wide {
+                grid-column: span 2;
+            }
+        }
+
+        .sum-card {
+            background: var(--soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .sum-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--muted);
+            margin-bottom: 3px;
+        }
+
+        .sum-val {
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--text);
+        }
+
+        .sum-val.red { color: var(--red); }
+        .sum-val.green { color: var(--green); }
+        .sum-val.amber { color: var(--amber-dark); }
+
+        .collection-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .collection-pct {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: var(--soft);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--green);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .btn-add-person {
+            width: 100%;
+            min-height: 50px;
+            border-radius: 14px;
+            background: var(--amber);
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.2);
+        }
+
+        .btn-add-person:hover {
+            background: var(--amber-dark);
+        }
+
+        .search-input {
+            width: 100%;
+            min-height: 46px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--amber);
+        }
+
+        .filter-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .filter-pill {
+            min-height: 40px;
+            border-radius: 11px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-pill.active {
+            background: var(--header-bg);
+            border-color: var(--header-bg);
+            color: #ffffff;
+        }
+
+        .people-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .person-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .person-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .person-identity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .avatar-monogram {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 900;
+            flex-shrink: 0;
+            background: var(--soft);
+            color: var(--header-bg);
+            border: 1.5px solid var(--border);
+        }
+
+        .avatar-monogram.settled {
+            background: var(--green-soft);
+            color: var(--green);
+            border-color: var(--green-line);
+        }
+
+        .person-name {
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .person-meta {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+
+        .person-top-btns {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-open-ledger {
+            min-height: 38px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: var(--soft);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .btn-card-del {
+            min-height: 38px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: var(--red-soft);
+            color: var(--red);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .balance-box {
+            background: var(--red-soft);
+            border: 1px solid var(--red-line);
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-bottom: 10px;
+        }
+
+        .balance-box.settled {
+            background: var(--green-soft);
+            border-color: var(--green-line);
+        }
+
+        .balance-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .balance-lbl {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--red);
+        }
+
+        .balance-box.settled .balance-lbl {
+            color: var(--green);
+        }
+
+        .balance-amount {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--red);
+        }
+
+        .balance-box.settled .balance-amount {
+            color: var(--green);
+        }
+
+        .person-progress-track {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 7px;
+        }
+
+        .person-progress-fill {
+            height: 100%;
+            background: var(--amber);
+            border-radius: 999px;
+        }
+
+        .balance-box.settled .person-progress-fill {
+            background: var(--green);
+        }
+
+        .item-highlight {
+            background: var(--soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 12px;
+            margin-bottom: 10px;
+        }
+
+        .item-highlight-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .pro-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .pro-item-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 11px;
+        }
+
+        .pro-item-card.paid-done {
+            background: var(--green-soft);
+            border-color: var(--green-line);
+        }
+
+        .pro-item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pro-item-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .pro-qty-badge {
+            display: inline-block;
+            background: var(--soft);
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 1px 8px;
+            border-radius: 999px;
+        }
+
+        .pro-item-total {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--text);
+        }
+
+        .pro-item-card.paid-done .pro-item-total {
+            color: var(--green);
+        }
+
+        .pro-item-sub {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+
+        .pro-item-status-rem {
+            color: var(--red);
+            font-weight: 800;
+        }
+
+        .pro-item-status-done {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .btn-add-more-inline {
+            min-height: 32px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 12px;
+            padding: 0 2px;
+            flex-wrap: wrap;
+        }
+
+        .action-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-debt {
+            min-height: 46px;
+            border-radius: 12px;
+            background: var(--red);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .btn-pay {
+            min-height: 46px;
+            border-radius: 12px;
+            background: var(--green);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .empty-box {
+            background: var(--card);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 26px 18px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .detail-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .detail-toolbar-right {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-back,
+        .btn-tool-pill {
+            min-height: 40px;
+            padding: 6px 12px;
+            border-radius: 11px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-del-person {
+            background: var(--red-soft);
+            border-color: var(--red-line);
+            color: var(--red);
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .tx-entry {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tx-entry:last-child {
+            border-bottom: none;
+        }
+
+        .badge-type {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 7px;
+            margin-bottom: 4px;
+        }
+
+        .badge-type.debt {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+        .badge-type.pay {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+        .badge-item {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 7px;
+            background: var(--soft);
+            color: var(--text);
+            margin-inline-start: 6px;
+            margin-bottom: 4px;
+        }
+
+        .tx-note-main {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .tx-date-sub {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .tx-amt {
+            font-size: 17px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .tx-amt.debt { color: var(--red); }
+        .tx-amt.pay { color: var(--green); }
+
+        .btn-tx-del {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--red);
+            background: var(--red-soft);
+            padding: 5px 9px;
+            border-radius: 8px;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            z-index: 60;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 490px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+        }
+
+        .modal-title {
+            font-size: 19px;
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 420px) {
+            .field-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .lbl-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .lbl {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        .lbl-row .lbl {
+            margin-bottom: 0;
+        }
+
+        .btn-now-chip {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--amber-dark);
+            padding: 2px 8px;
+            border-radius: 7px;
+            background: var(--amber-soft);
+        }
+
+        .ctrl {
+            width: 100%;
+            min-height: 44px;
+            padding: 8px 12px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .ctrl:focus {
+            border-color: var(--amber);
+        }
+
+        .multi-item-builder {
+            background: var(--soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .pro-item-row-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px;
+            margin-bottom: 8px;
+        }
+
+        .pro-item-row-top {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+        .pro-item-row-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .mini-lbl {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 3px;
+        }
+
+        .pro-row-line-sum {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+
+        .pay-item-box {
+            background: var(--green-soft);
+            border: 1px solid var(--green-line);
+            border-radius: 12px;
+            padding: 11px;
+            margin-bottom: 12px;
+        }
+
+        .pay-item-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--green);
+            flex-wrap: wrap;
+        }
+
+        .btn-fill-item-rem {
+            min-height: 32px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--green);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .btn-remove-row {
+            min-height: 40px;
+            padding: 0 11px;
+            border-radius: 9px;
+            background: var(--red-soft);
+            color: var(--red);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .btn-add-row {
+            width: 100%;
+            min-height: 38px;
+            border-radius: 9px;
+            background: var(--card);
+            color: var(--text);
+            border: 1px dashed var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .items-total-bar {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .warn-box {
+            background: var(--red-soft);
+            border: 1px solid var(--red-line);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .warn-name {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text);
+        }
+
+        .warn-stats {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--red);
+            margin-top: 4px;
+        }
+
+        .warn-msg {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .modal-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-cancel {
+            min-height: 46px;
+            border-radius: 11px;
+            background: var(--soft);
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .btn-confirm {
+            min-height: 46px;
+            border-radius: 11px;
+            background: var(--amber);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .btn-confirm.green-mode {
+            background: var(--green);
+        }
+
+        .btn-danger {
+            min-height: 46px;
+            border-radius: 11px;
+            background: var(--red);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .backup-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-menu-item {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 14px;
+            border-radius: 11px;
+            background: var(--soft);
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 800;
+            text-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-menu-item.danger-soft {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 2px 0;
+        }
+
+        .log-item {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .log-item:last-child {
+            border-bottom: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--header-bg);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            z-index: 80;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="app">
+        <header class="top-banner">
+            <div class="banner-top-row">
+                <div class="logo-frame" aria-label="فلافل وانت ماشي">
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار فلافل وانت ماشي">
+                        <rect width="120" height="120" rx="22" fill="#fffbeb"/>
+                        <path d="M22 86 C30 50, 44 36, 54 36 C63 36, 57 88, 66 88 C75 88, 79 58, 94 58 C100 58, 102 66, 102 74" fill="none" stroke="#ea9c46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 96 L48 64 L54 74 L74 58 L80 70 L98 54" fill="none" stroke="#292524" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="66" cy="75" r="2.8" fill="#44403c"/>
+                        <circle cx="74" cy="73" r="2.8" fill="#44403c"/>
+                        <circle cx="70" cy="81" r="2.8" fill="#44403c"/>
+                        <circle cx="80" cy="79" r="2.8" fill="#44403c"/>
+                        <circle cx="88" cy="77" r="2.8" fill="#44403c"/>
+                        <text x="82" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#44403c">فلافل</text>
+                        <text x="60" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#d97706">وانت ماشي</text>
+                    </svg>
+                </div>
+
+                <div class="brand-info">
+                    <div class="brand-tag">فلافل وانت ماشي</div>
+                    <div class="brand-owner">سيد مراد</div>
+                    <div class="brand-subtitle">سجل الحسابات والجرد والواصل</div>
+                    <div id="ui-saved" class="save-badge">✓ محفوظ تلقائياً</div>
+                </div>
+            </div>
+
+            <div class="banner-actions">
+                <button type="button" id="btn-open-backup" class="btn-top">📊 النسخ والتقارير</button>
+                <button type="button" id="btn-open-logs" class="btn-top">🕒 سجل التواريخ</button>
+            </div>
+        </header>
+
+        <main id="screen-main">
+            <section class="summary-panel">
+                <div class="summary-grid">
+                    <div class="sum-card sum-card-wide">
+                        <div class="sum-label">إجمالي المتبقي</div>
+                        <div id="val-sum-rem" class="sum-val red" dir="ltr">0</div>
+                    </div>
+                    <div class="sum-card">
+                        <div class="sum-label">إجمالي الحساب / الجرد</div>
+                        <div id="val-sum-debt" class="sum-val amber" dir="ltr">0</div>
+                    </div>
+                    <div class="sum-card">
+                        <div class="sum-label">إجمالي الواصل</div>
+                        <div id="val-sum-paid" class="sum-val green" dir="ltr">0</div>
+                    </div>
+                </div>
+
+                <div class="collection-meta">
+                    <span id="val-accounts-counts">الحسابات: 0 • متبقي: 0 • خالص: 0</span>
+                    <span id="val-collection-pct" class="collection-pct">نسبة التسديد: 100%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="val-collection-bar" class="progress-fill" style="width: 100%;"></div>
+                </div>
+            </section>
+
+            <button type="button" id="btn-new-person" class="btn-add-person">
+                <span>+</span>
+                <span>شخص جديد</span>
+            </button>
+
+            <input type="search" id="inp-search" class="search-input" placeholder="ابحث باسم الشخص أو العنصر...">
+
+            <div class="filter-bar">
+                <button type="button" id="btn-filter-all" class="filter-pill active" data-filter="ALL">الكل (0)</button>
+                <button type="button" id="btn-filter-owing" class="filter-pill" data-filter="OWING">عليه متبقي (0)</button>
+                <button type="button" id="btn-filter-settled" class="filter-pill" data-filter="SETTLED">خالص (0)</button>
+            </div>
+
+            <div id="people-container" class="people-list"></div>
+            <div id="empty-container" class="empty-box hidden"></div>
+        </main>
+
+        <section id="screen-detail" class="hidden">
+            <div class="detail-toolbar">
+                <button type="button" id="btn-back-main" class="btn-back">→ رجوع</button>
+                <div class="detail-toolbar-right">
+                    <button type="button" id="btn-share-statement" class="btn-tool-pill">📤 مشاركة</button>
+                    <button type="button" id="btn-copy-statement" class="btn-tool-pill">📋 نسخ</button>
+                    <button type="button" id="btn-edit-person" class="btn-tool-pill">✏️ تعديل</button>
+                    <button type="button" id="btn-detail-delete" class="btn-tool-pill btn-del-person">🗑️ حذف</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="person-identity" style="margin-bottom: 12px;">
+                    <div id="det-avatar" class="avatar-monogram">؟</div>
+                    <div style="min-width: 0; flex: 1;">
+                        <h2 id="det-name" style="font-size: 23px; font-weight: 900;"></h2>
+                        <div id="det-meta" class="person-meta"></div>
+                    </div>
+                </div>
+
+                <div id="det-bal-box" class="balance-box">
+                    <div class="balance-top">
+                        <span id="det-bal-lbl" class="balance-lbl">المتبقي:</span>
+                        <span id="det-bal-val" class="balance-amount" dir="ltr">0</span>
+                    </div>
+                    <div id="det-progress-wrap" class="person-progress-track">
+                        <div id="det-progress-bar" class="person-progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div id="det-item-box" class="item-highlight">
+                    <div class="item-highlight-head">
+                        <span id="det-item-title">العناصر (0):</span>
+                        <button type="button" id="btn-det-add-items" class="btn-add-more-inline">+ إضافة عناصر</button>
+                    </div>
+                    <div id="det-item-cards" class="pro-items-list"></div>
+                    <div id="det-item-total" class="items-total-bar"></div>
+                </div>
+
+                <div class="breakdown-row">
+                    <span id="det-debt-txt" dir="ltr"></span>
+                    <span id="det-paid-txt" dir="ltr"></span>
+                </div>
+
+                <div class="action-pair">
+                    <button type="button" id="btn-det-debt" class="btn-debt">+ دين / جرد</button>
+                    <button type="button" id="btn-det-pay" class="btn-pay">+ واصل / تسديد</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                    <h3 style="font-size: 17px; font-weight: 900;">سجل الحركات والعناصر المؤرخ</h3>
+                    <button type="button" id="btn-det-add-items-2" class="btn-add-more-inline">+ إضافة عناصر</button>
+                </div>
+                <div id="det-tx-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <div id="modal-new-person" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h2 class="modal-title">شخص جديد</h2>
+            <form id="form-new-person">
+                <div class="field">
+                    <label class="lbl" for="np-name">اسم الشخص *</label>
+                    <input type="text" id="np-name" class="ctrl" required placeholder="أدخل اسم الشخص">
+                </div>
+
+                <div class="field-grid-2">
+                    <div class="field">
+                        <label class="lbl" for="np-note">رقم / ملاحظة</label>
+                        <input type="text" id="np-note" class="ctrl" placeholder="مورد أو هاتف أو ملاحظة">
+                    </div>
+                    <div class="field">
+                        <label class="lbl" for="np-currency">العملة</label>
+                        <select id="np-currency" class="ctrl">
+                            <option value="$">$ (USD)</option>
+                            <option value="د.ع ">د.ع (IQD)</option>
+                            <option value="€">€ (EUR)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="lbl">العناصر (اسم العنصر، السعر الكامل، والكمية)</label>
+                    <div class="multi-item-builder">
+                        <div id="np-items-rows"></div>
+                        <button type="button" id="btn-np-add-item-row" class="btn-add-row">+ إضافة عنصر آخر</button>
+                        <div id="np-items-sum" class="items-total-bar"></div>
+                    </div>
+                </div>
+
+                <div class="field-grid-2">
+                    <div class="field">
+                        <label class="lbl" for="np-entry-type">نوع القيد الأول</label>
+                        <select id="np-entry-type" class="ctrl">
+                            <option value="DEBT">دين / جرد (+)</option>
+                            <option value="PAYMENT">واصل / تسديد (−)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label class="lbl" for="np-amount">المبلغ الإجمالي (تلقائي من العناصر)</label>
+                        <input type="number" id="np-amount" class="ctrl" step="any" min="0" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="modal-btns">
+                    <button type="button" id="btn-np-cancel" class="btn-cancel">إلغاء</button>
+                    <button type="submit" id="btn-np-save" class="btn-confirm">حفظ الشخص</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-edit-person" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h2 class="modal-title">تعديل بيانات الحساب</h2>
+            <form id="form-edit-person">
+                <input type="hidden" id="ep-id">
+                <div class="field">
+                    <label class="lbl" for="ep-name">اسم الشخص *</label>
+                    <input type="text" id="ep-name" class="ctrl" required>
+                </div>
+                <div class="field">
+                    <label class="lbl" for="ep-note">رقم / ملاحظة</label>
+                    <input type="text" id="ep-note" class="ctrl">
+                </div>
+                <div class="field">
+                    <label class="lbl" for="ep-currency">العملة</label>
+                    <select id="ep-currency" class="ctrl">
+                        <option value="$">$ (USD)</option>
+                        <option value="د.ع ">د.ع (IQD)</option>
+                        <option value="€">€ (EUR)</option>
+                    </select>
+                </div>
+                <div class="modal-btns">
+                    <button type="button" id="btn-ep-cancel" class="btn-cancel">إلغاء</button>
+                    <button type="submit" class="btn-confirm">حفظ التعديلات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-tx" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h2 id="m-tx-title" class="modal-title">+ دين / جرد</h2>
+            <form id="form-tx">
+                <input type="hidden" id="tx-person-id">
+
+                <div class="field">
+                    <label class="lbl" for="tx-type">نوع الحركة</label>
+                    <select id="tx-type" class="ctrl">
+                        <option value="DEBT">دين / جرد (+)</option>
+                        <option value="PAYMENT">واصل / تسديد (−)</option>
+                    </select>
+                </div>
+
+                <div id="tx-debt-items-section" class="field">
+                    <label class="lbl">العناصر (اسم العنصر، السعر الكامل، والكمية)</label>
+                    <div class="multi-item-builder">
+                        <div id="tx-items-rows"></div>
+                        <button type="button" id="btn-tx-add-item-row" class="btn-add-row">+ إضافة عنصر آخر</button>
+                        <div id="tx-items-sum" class="items-total-bar"></div>
+                    </div>
+                </div>
+
+                <div id="tx-pay-item-section" class="field hidden">
+                    <label class="lbl" for="tx-pay-item-select">اختر العنصر المراد تسديده</label>
+                    <div class="pay-item-box">
+                        <select id="tx-pay-item-select" class="ctrl"></select>
+                        <div id="tx-pay-item-status" class="pay-item-info hidden">
+                            <span id="tx-pay-item-rem-text"></span>
+                            <button type="button" id="btn-fill-item-rem" class="btn-fill-item-rem">تسديد المتبقي للعنصر</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-grid-2">
+                    <div class="field">
+                        <label class="lbl" id="lbl-tx-amount" for="tx-amount">المبلغ</label>
+                        <input type="number" id="tx-amount" class="ctrl" step="any" min="0" placeholder="0">
+                    </div>
+                    <div class="field">
+                        <div class="lbl-row">
+                            <label class="lbl" for="tx-date">التاريخ والوقت</label>
+                            <button type="button" id="btn-tx-now" class="btn-now-chip">الآن</button>
+                        </div>
+                        <input type="datetime-local" id="tx-date" class="ctrl">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="lbl" for="tx-note">ملاحظة</label>
+                    <input type="text" id="tx-note" class="ctrl" placeholder="مثال: جرد بضاعة أو دفعة واصلة">
+                </div>
+
+                <div class="modal-btns">
+                    <button type="button" id="btn-tx-cancel" class="btn-cancel">إلغاء</button>
+                    <button type="submit" id="btn-tx-save" class="btn-confirm">حفظ الحركة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-add-items" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h2 class="modal-title">+ إضافة عناصر للشخص</h2>
+            <form id="form-add-items">
+                <input type="hidden" id="ai-person-id">
+
+                <div class="field">
+                    <label class="lbl">العناصر الجديدة (اسم العنصر، السعر الكامل، والكمية)</label>
+                    <div class="multi-item-builder">
+                        <div id="ai-items-rows"></div>
+                        <button type="button" id="btn-ai-add-item-row" class="btn-add-row">+ إضافة عنصر آخر</button>
+                        <div id="ai-items-sum" class="items-total-bar"></div>
+                    </div>
+                </div>
+
+                <div class="field-grid-2">
+                    <div class="field">
+                        <label class="lbl" for="ai-add-to-debt">إضافة المجموع إلى الحساب/الدين؟</label>
+                        <select id="ai-add-to-debt" class="ctrl">
+                            <option value="yes">نعم — أضف إلى الحساب (+)</option>
+                            <option value="no">لا — سجل العناصر فقط</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <div class="lbl-row">
+                            <label class="lbl" for="ai-date">التاريخ والوقت</label>
+                            <button type="button" id="btn-ai-now" class="btn-now-chip">الآن</button>
+                        </div>
+                        <input type="datetime-local" id="ai-date" class="ctrl">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="lbl" for="ai-note">ملاحظة (اختياري)</label>
+                    <input type="text" id="ai-note" class="ctrl" placeholder="مثال: دفعة عناصر إضافية">
+                </div>
+
+                <div class="modal-btns">
+                    <button type="button" id="btn-ai-cancel" class="btn-cancel">إلغاء</button>
+                    <button type="submit" id="btn-ai-save" class="btn-confirm">حفظ العناصر</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-delete" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h2 class="modal-title" style="color: var(--red);">تأكيد حذف الحساب</h2>
+
+            <div class="warn-box">
+                <div id="m-del-name" class="warn-name"></div>
+                <div id="m-del-stats" class="warn-stats" dir="ltr"></div>
+            </div>
+
+            <p class="warn-msg">
+                سيتم حذف هذا الشخص وجميع الحركات والعناصر الخاصة به نهائياً. هل أنت متأكد؟
+            </p>
+
+            <div class="modal-btns">
+                <button type="button" id="btn-del-cancel" class="btn-cancel">إلغاء</button>
+                <button type="button" id="btn-del-confirm" class="btn-danger">تأكيد الحذف</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-delete-tx" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h2 class="modal-title" style="color: var(--red);">تأكيد حذف الحركة</h2>
+            <p class="warn-msg">هل أنت متأكد من حذف هذه الحركة؟ سيتم تحديث رصيد الحساب تلقائياً.</p>
+            <div class="modal-btns">
+                <button type="button" id="btn-deltx-cancel" class="btn-cancel">إلغاء</button>
+                <button type="button" id="btn-deltx-confirm" class="btn-danger">تأكيد الحذف</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-reset-all" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h2 class="modal-title" style="color: var(--red);">تصفير السجل بالكامل</h2>
+            <p class="warn-msg">
+                سيتم مسح جميع الأشخاص والحركات وسجل التواريخ والبدء بصفحة نظيفة. هل أنت متأكد؟
+            </p>
+            <div class="modal-btns">
+                <button type="button" id="btn-reset-cancel" class="btn-cancel">إلغاء</button>
+                <button type="button" id="btn-reset-confirm" class="btn-danger">تأكيد التصفير</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-tools" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <h2 class="modal-title">النسخ الاحتياطي والتقارير</h2>
+
+            <div id="tools-menu" class="backup-actions">
+                <button type="button" id="btn-share-full-report" class="btn-menu-item">📤 مشاركة التقرير الشامل</button>
+                <button type="button" id="btn-copy-full-report" class="btn-menu-item">📋 نسخ التقرير الشامل</button>
+                <div class="menu-divider"></div>
+                <button type="button" id="btn-export-json" class="btn-menu-item">💾 تحميل نسخة احتياطية (JSON)</button>
+                <label for="inp-import-json" class="btn-menu-item">📂 استعادة نسخة احتياطية (JSON)</label>
+                <input type="file" id="inp-import-json" accept=".json,application/json" class="hidden">
+                <button type="button" id="btn-view-logs" class="btn-menu-item">🕒 عرض سجل العمليات المؤرخ</button>
+                <div class="menu-divider"></div>
+                <button type="button" id="btn-open-reset-all" class="btn-menu-item danger-soft">🧹 بدء سجل جديد نظيف (تصفير الكل)</button>
+            </div>
+
+            <div id="tools-logs-panel" class="hidden">
+                <div id="tools-logs-list"></div>
+            </div>
+
+            <div class="modal-btns" style="grid-template-columns: 1fr;">
+                <button type="button" id="btn-tools-close" class="btn-cancel">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'sayyid_murad_falafel_ledger_ar_v4';
+            const IDB_NAME = 'SayyidMuradFalafelLedgerDB_ar_v4';
+            const IDB_STORE = 'ledger_state';
+
+            function nowFormatted() {
+                const d = new Date();
+                const p = (n) => String(n).padStart(2, '0');
+                return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+            }
+
+            function nowInputDatetime() {
+                const d = new Date();
+                const p = (n) => String(n).padStart(2, '0');
+                return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+            }
+
+            function parseDatetimeInput(val) {
+                if (!val || typeof val !== 'string') return nowFormatted();
+                const clean = val.replace('T', ' ').trim();
+                if (clean.length >= 19) return clean.slice(0, 19);
+                if (clean.length >= 16) return `${clean.slice(0, 16)}:00`;
+                return nowFormatted();
+            }
+
+            function saveToLocalStorage(payload) {
+                try {
+                    if (window.localStorage) {
+                        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                    }
+                } catch (err) {}
+            }
+
+            function loadFromLocalStorage() {
+                try {
+                    if (!window.localStorage) return null;
+                    const raw = window.localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (err) {
+                    return null;
+                }
+            }
+
+            function saveToIndexedDB(payload) {
+                try {
+                    if (!window.indexedDB) return;
+                    const req = window.indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = (ev) => {
+                        try {
+                            const db = ev.target.result;
+                            if (!db.objectStoreNames.contains(IDB_STORE)) {
+                                db.createObjectStore(IDB_STORE);
+                            }
+                        } catch (e) {}
+                    };
+                    req.onsuccess = (ev) => {
+                        try {
+                            const db = ev.target.result;
+                            const tx = db.transaction(IDB_STORE, 'readwrite');
+                            tx.objectStore(IDB_STORE).put(payload, 'current');
+                        } catch (e) {}
+                    };
+                } catch (err) {}
+            }
+
+            function loadFromIndexedDB(callback) {
+                try {
+                    if (!window.indexedDB || typeof callback !== 'function') return;
+                    const req = window.indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = (ev) => {
+                        try {
+                            const db = ev.target.result;
+                            if (!db.objectStoreNames.contains(IDB_STORE)) {
+                                db.createObjectStore(IDB_STORE);
+                            }
+                        } catch (e) {}
+                    };
+                    req.onsuccess = (ev) => {
+                        try {
+                            const db = ev.target.result;
+                            const tx = db.transaction(IDB_STORE, 'readonly');
+                            const getReq = tx.objectStore(IDB_STORE).get('current');
+                            getReq.onsuccess = () => callback(getReq.result || null);
+                        } catch (e) {}
+                    };
+                } catch (err) {}
+            }
+
+            function clearIndexedDB() {
+                try {
+                    if (!window.indexedDB) return;
+                    window.indexedDB.deleteDatabase(IDB_NAME);
+                } catch (err) {}
+            }
+
+            function createInitialState() {
+                return {
+                    lastSaved: nowFormatted(),
+                    people: [],
+                    logs: []
+                };
+            }
+
+            let state = createInitialState();
+            let activePersonId = null;
+            let deleteCandidateId = null;
+            let deleteTxCandidate = null;
+            let searchQuery = '';
+            let activeFilter = 'ALL';
+
+            function el(tag, className, text) {
+                const node = document.createElement(tag);
+                if (className) node.className = className;
+                if (text !== undefined && text !== null) node.textContent = String(text);
+                return node;
+            }
+
+            function formatNum(num) {
+                const n = Number(num) || 0;
+                return n.toLocaleString('en-US', {
+                    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+                    maximumFractionDigits: 2
+                });
+            }
+
+            function formatMoney(amount, currency) {
+                const num = Number(amount) || 0;
+                const cur = currency || '$';
+                const isIqd = cur.trim() === 'د.ع' || cur.trim() === 'IQD';
+                const decimals = isIqd ? 0 : (Number.isInteger(num) ? 0 : 2);
+                const formatted = num.toLocaleString('en-US', {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: 2
+                });
+                return `${cur}${formatted}`;
+            }
+
+            function normalizeItemRecord(raw, fallbackDate) {
+                const name = String((raw && raw.name) || '').trim();
+                const qtyRaw = Number(raw && raw.qty);
+                const qty = Number.isFinite(qtyRaw) && qtyRaw > 0 ? qtyRaw : 1;
+                const totalRaw = Number(raw && raw.price);
+                const unitRaw = Number(raw && raw.unitPrice);
+
+                let totalPrice = 0;
+                let unitPrice = 0;
+
+                if (Number.isFinite(totalRaw) && totalRaw > 0) {
+                    totalPrice = totalRaw;
+                    unitPrice = totalRaw / qty;
+                } else if (Number.isFinite(unitRaw) && unitRaw > 0) {
+                    unitPrice = unitRaw;
+                    totalPrice = unitRaw * qty;
+                }
+
+                return {
+                    id: (raw && raw.id) || ('itm_' + Math.random().toString(36).slice(2, 7)),
+                    name: name || 'عنصر',
+                    qty,
+                    unitPrice,
+                    price: totalPrice,
+                    date: (raw && raw.date) || fallbackDate || nowFormatted()
+                };
+            }
+
+            function collectPersonItems(person) {
+                const list = [];
+                if (Array.isArray(person && person.items)) {
+                    person.items.forEach((it) => {
+                        if (it && String(it.name || '').trim()) {
+                            list.push(normalizeItemRecord(it, person.createdAt));
+                        }
+                    });
+                }
+                if (list.length === 0 && Array.isArray(person && person.txs)) {
+                    person.txs.forEach((tx) => {
+                        if (!tx || tx.type === 'PAYMENT') return;
+                        if (Array.isArray(tx.items) && tx.items.length > 0) {
+                            tx.items.forEach((it) => {
+                                if (it && String(it.name || '').trim()) {
+                                    list.push(normalizeItemRecord(it, tx.date));
+                                }
+                            });
+                        } else if (tx.itemName && String(tx.itemName).trim()) {
+                            list.push(normalizeItemRecord({
+                                id: 'tx_itm_' + tx.id,
+                                name: tx.itemName,
+                                qty: 1,
+                                price: Number(tx.itemPrice) || Number(tx.amount) || 0,
+                                date: tx.date
+                            }, tx.date));
+                        }
+                    });
+                }
+
+                const txs = Array.isArray(person && person.txs) ? person.txs : [];
+                return list.map((item) => {
+                    let paidForItem = 0;
+                    txs.forEach((tx) => {
+                        if (!tx || tx.type !== 'PAYMENT') return;
+                        if (tx.paidItemId && tx.paidItemId === item.id) {
+                            paidForItem += Number(tx.amount) || 0;
+                        } else if (!tx.paidItemId && tx.paidItemName && tx.paidItemName.trim() === item.name) {
+                            paidForItem += Number(tx.amount) || 0;
+                        }
+                    });
+                    const remainingForItem = Math.max(0, (Number(item.price) || 0) - paidForItem);
+                    return {
+                        ...item,
+                        paid: paidForItem,
+                        remaining: remainingForItem,
+                        isPaidOff: item.price > 0 && remainingForItem <= 0.0001
+                    };
+                });
+            }
+
+            function computePerson(person) {
+                let debt = 0;
+                let paid = 0;
+                const txs = Array.isArray(person && person.txs) ? person.txs : [];
+                txs.forEach((tx) => {
+                    if (!tx) return;
+                    const amt = Number(tx.amount) || 0;
+                    if (tx.type === 'DEBT') debt += amt;
+                    else if (tx.type === 'PAYMENT') paid += amt;
+                });
+                const allItems = collectPersonItems(person);
+                const itemsTotalPrice = allItems.reduce((acc, it) => acc + (Number(it.price) || 0), 0);
+                const remaining = debt - paid;
+                const progress = debt > 0 ? Math.min(100, Math.max(0, Math.round((paid / debt) * 100))) : 100;
+                return {
+                    debt,
+                    paid,
+                    remaining,
+                    settled: remaining <= 0,
+                    progress,
+                    allItems,
+                    itemsTotalPrice
+                };
+            }
+
+            function buildProItemCard(it, currency) {
+                const card = el('div', it.isPaidOff ? 'pro-item-card paid-done' : 'pro-item-card');
+
+                const top = el('div', 'pro-item-top');
+                const title = el('div', 'pro-item-title');
+                title.appendChild(el('span', '', it.name));
+                title.appendChild(el('span', 'pro-qty-badge', `الكمية: ${formatNum(it.qty)}`));
+                top.appendChild(title);
+
+                const totalAmt = el('div', 'pro-item-total', `السعر الكامل: ${formatMoney(it.price, currency)}`);
+                totalAmt.dir = 'ltr';
+                top.appendChild(totalAmt);
+                card.appendChild(top);
+
+                const sub = el('div', 'pro-item-sub');
+                const leftSub = el('span', '', `سعر القطعة: ${formatMoney(it.unitPrice, currency)} • تاريخ الشراء: ${it.date}`);
+                leftSub.dir = 'ltr';
+                sub.appendChild(leftSub);
+
+                if (it.price > 0) {
+                    if (it.isPaidOff) {
+                        sub.appendChild(el('span', 'pro-item-status-done', 'مسدد بالكامل ✓'));
+                    } else if (it.paid > 0) {
+                        sub.appendChild(el('span', 'pro-item-status-rem', `متبقي من العنصر: ${formatMoney(it.remaining, currency)}`));
+                    } else {
+                        sub.appendChild(el('span', 'pro-item-status-rem', `غير مسدد (${formatMoney(it.remaining, currency)})`));
+                    }
+                }
+                card.appendChild(sub);
+
+                return card;
+            }
+
+            function appendLog(message) {
+                if (!Array.isArray(state.logs)) state.logs = [];
+                state.logs.unshift({
+                    id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    date: nowFormatted(),
+                    text: String(message)
+                });
+                if (state.logs.length > 300) state.logs.length = 300;
+            }
+
+            function updateSavedIndicator() {
+                const badge = document.getElementById('ui-saved');
+                if (badge) {
+                    badge.textContent = state.lastSaved ? `✓ محفوظ تلقائياً • ${state.lastSaved}` : '✓ محفوظ تلقائياً';
+                }
+            }
+
+            function persistState() {
+                state.lastSaved = nowFormatted();
+                saveToLocalStorage(state);
+                saveToIndexedDB(state);
+                updateSavedIndicator();
+            }
+
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                if (!toast) return;
+                toast.textContent = String(message);
+                toast.classList.remove('hidden');
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2200);
+            }
+
+            function copyTextToClipboard(text, successMsg) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(
+                        () => showToast(successMsg),
+                        () => fallbackCopy(text, successMsg)
+                    );
+                } else {
+                    fallbackCopy(text, successMsg);
+                }
+            }
+
+            function fallbackCopy(text, successMsg) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast(successMsg);
+                } catch (err) {
+                    showToast('تعذر النسخ على هذا الجهاز');
+                }
+            }
+
+            function shareOrCopyText(title, text, copyMsg) {
+                if (navigator.share) {
+                    navigator.share({ title, text }).catch(() => {});
+                } else {
+                    copyTextToClipboard(text, copyMsg);
+                }
+            }
+
+            function createItemRow(nameVal, fullPriceVal, qtyVal, onChangeCb) {
+                const box = el('div', 'pro-item-row-box');
+
+                const top = el('div', 'pro-item-row-top');
+                const nameInp = el('input', 'ctrl');
+                nameInp.type = 'text';
+                nameInp.placeholder = 'اسم العنصر (مثال: كارتون اطفال)';
+                nameInp.value = nameVal || '';
+
+                const delBtn = el('button', 'btn-remove-row', '✕');
+                delBtn.type = 'button';
+                delBtn.setAttribute('aria-label', 'حذف العنصر');
+
+                top.appendChild(nameInp);
+                top.appendChild(delBtn);
+
+                const bottom = el('div', 'pro-item-row-bottom');
+
+                const priceWrap = el('div');
+                priceWrap.appendChild(el('span', 'mini-lbl', 'السعر الكامل (مثال: 100)'));
+                const fullPriceInp = el('input', 'ctrl');
+                fullPriceInp.type = 'number';
+                fullPriceInp.step = 'any';
+                fullPriceInp.min = '0';
+                fullPriceInp.placeholder = '0';
+                fullPriceInp.value = fullPriceVal !== undefined && fullPriceVal !== null && fullPriceVal !== '' ? fullPriceVal : '';
+                priceWrap.appendChild(fullPriceInp);
+
+                const qtyWrap = el('div');
+                qtyWrap.appendChild(el('span', 'mini-lbl', 'الكمية (مثال: 10)'));
+                const qtyInp = el('input', 'ctrl');
+                qtyInp.type = 'number';
+                qtyInp.step = 'any';
+                qtyInp.min = '0.01';
+                qtyInp.placeholder = '1';
+                qtyInp.value = qtyVal !== undefined && qtyVal !== null && qtyVal !== '' ? qtyVal : '1';
+                qtyWrap.appendChild(qtyInp);
+
+                bottom.appendChild(priceWrap);
+                bottom.appendChild(qtyWrap);
+
+                const lineSum = el('div', 'pro-row-line-sum', 'سعر القطعة الواحدة: 0');
+
+                function refreshLine() {
+                    const totalRaw = parseFloat(fullPriceInp.value);
+                    const qtyRaw = parseFloat(qtyInp.value);
+                    const totalClean = Number.isFinite(totalRaw) && totalRaw > 0 ? totalRaw : 0;
+                    const qtyClean = Number.isFinite(qtyRaw) && qtyRaw > 0 ? qtyRaw : 1;
+                    const unitClean = qtyClean > 0 ? (totalClean / qtyClean) : 0;
+
+                    lineSum.textContent = `سعر القطعة الواحدة: ${formatNum(unitClean)} (السعر الكامل ${formatNum(totalClean)} ÷ الكمية ${formatNum(qtyClean)})`;
+                    if (typeof onChangeCb === 'function') onChangeCb();
+                }
+
+                delBtn.addEventListener('click', () => {
+                    const parent = box.parentElement;
+                    box.remove();
+                    if (parent && parent.children.length === 0) {
+                        parent.appendChild(createItemRow('', '', '1', onChangeCb));
+                    }
+                    if (typeof onChangeCb === 'function') onChangeCb();
+                });
+
+                nameInp.addEventListener('input', () => {
+                    if (typeof onChangeCb === 'function') onChangeCb();
+                });
+                fullPriceInp.addEventListener('input', refreshLine);
+                qtyInp.addEventListener('input', refreshLine);
+
+                box.appendChild(top);
+                box.appendChild(bottom);
+                box.appendChild(lineSum);
+                refreshLine();
+                return box;
+            }
+
+            function readItemRows(rowsContainerId, stamp) {
+                const container = document.getElementById(rowsContainerId);
+                if (!container) return [];
+                const boxes = Array.from(container.querySelectorAll('.pro-item-row-box'));
+                const parsed = [];
+                boxes.forEach((box) => {
+                    const inputs = box.querySelectorAll('input');
+                    const name = inputs[0] ? inputs[0].value.trim() : '';
+                    const priceRaw = inputs[1] ? parseFloat(inputs[1].value) : NaN;
+                    const qtyRaw = inputs[2] ? parseFloat(inputs[2].value) : NaN;
+
+                    const price = Number.isFinite(priceRaw) && priceRaw > 0 ? priceRaw : 0;
+                    const qty = Number.isFinite(qtyRaw) && qtyRaw > 0 ? qtyRaw : 1;
+                    const unitPrice = qty > 0 ? (price / qty) : 0;
+
+                    if (name || price > 0) {
+                        parsed.push({
+                            id: 'itm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                            name: name || 'عنصر',
+                            qty,
+                            unitPrice,
+                            price,
+                            date: stamp || nowFormatted()
+                        });
+                    }
+                });
+                return parsed;
+            }
+
+            function resetItemRows(rowsContainerId, onChangeCb) {
+                const container = document.getElementById(rowsContainerId);
+                if (!container) return;
+                container.replaceChildren();
+                container.appendChild(createItemRow('', '', '1', onChangeCb));
+                if (typeof onChangeCb === 'function') onChangeCb();
+            }
+
+            function syncItemsSummary(rowsContainerId, sumLabelId, amountInputId) {
+                const items = readItemRows(rowsContainerId);
+                const total = items.reduce((s, it) => s + (Number(it.price) || 0), 0);
+                const sumEl = document.getElementById(sumLabelId);
+                if (sumEl) {
+                    sumEl.textContent = `مجموع الأسعار الكاملة للعناصر: ${formatNum(total)}`;
+                }
+                if (amountInputId && total > 0) {
+                    const amtEl = document.getElementById(amountInputId);
+                    if (amtEl) amtEl.value = String(total);
+                }
+            }
+
+            function populatePaymentItemsSelect(person) {
+                const select = document.getElementById('tx-pay-item-select');
+                select.replaceChildren();
+
+                const generalOpt = document.createElement('option');
+                generalOpt.value = '';
+                generalOpt.textContent = 'تسديد عام (بدون تحديد عنصر معين)';
+                select.appendChild(generalOpt);
+
+                const stats = computePerson(person);
+                stats.allItems.forEach((it) => {
+                    const opt = document.createElement('option');
+                    opt.value = it.id;
+                    opt.dataset.itemName = it.name;
+                    opt.dataset.itemPrice = String(it.price || 0);
+                    opt.dataset.itemRem = String(it.remaining || 0);
+                    if (it.price > 0) {
+                        const remText = it.isPaidOff
+                            ? 'مسدد بالكامل ✓'
+                            : `متبقي: ${formatMoney(it.remaining, person.currency)}`;
+                        opt.textContent = `${it.name} (كمية ${formatNum(it.qty)} • قطعة ${formatMoney(it.unitPrice, person.currency)} • كامل ${formatMoney(it.price, person.currency)}) — ${remText}`;
+                    } else {
+                        opt.textContent = `${it.name} (الكمية: ${formatNum(it.qty)})`;
+                    }
+                    select.appendChild(opt);
+                });
+
+                const unpaidItems = stats.allItems.filter((it) => !it.isPaidOff);
+                if (unpaidItems.length === 1) {
+                    select.value = unpaidItems[0].id;
+                }
+                updateSelectedPaymentItemInfo(person);
+            }
+
+            function updateSelectedPaymentItemInfo(person) {
+                const select = document.getElementById('tx-pay-item-select');
+                const statusBar = document.getElementById('tx-pay-item-status');
+                const remTextEl = document.getElementById('tx-pay-item-rem-text');
+                const fillBtn = document.getElementById('btn-fill-item-rem');
+
+                const selectedOpt = select.options[select.selectedIndex];
+                if (!selectedOpt || !selectedOpt.value) {
+                    statusBar.classList.add('hidden');
+                    return;
+                }
+
+                const price = parseFloat(selectedOpt.dataset.itemPrice || '0');
+                const rem = parseFloat(selectedOpt.dataset.itemRem || '0');
+                const cur = (person && person.currency) || '$';
+
+                statusBar.classList.remove('hidden');
+                if (price > 0) {
+                    remTextEl.textContent = rem > 0
+                        ? `المتبقي من العنصر: ${formatMoney(rem, cur)}`
+                        : 'هذا العنصر مسدد بالكامل ✓';
+                    fillBtn.classList.toggle('hidden', rem <= 0);
+                    fillBtn.dataset.fillAmount = String(rem);
+                } else {
+                    remTextEl.textContent = `العنصر المحدد: ${selectedOpt.dataset.itemName || ''}`;
+                    fillBtn.classList.add('hidden');
+                }
+            }
+
+            function syncTxModalMode(typeVal, person) {
+                const isPayment = typeVal === 'PAYMENT';
+                document.getElementById('m-tx-title').textContent = isPayment ? '+ واصل / تسديد' : '+ دين / جرد';
+                document.getElementById('lbl-tx-amount').textContent = isPayment ? 'مقدار التسديد' : 'المبلغ';
+                document.getElementById('tx-debt-items-section').classList.toggle('hidden', isPayment);
+                document.getElementById('tx-pay-item-section').classList.toggle('hidden', !isPayment);
+
+                const saveBtn = document.getElementById('btn-tx-save');
+                saveBtn.classList.toggle('green-mode', isPayment);
+
+                if (isPayment && person) {
+                    populatePaymentItemsSelect(person);
+                }
+            }
+
+            function renderView() {
+                let totalRem = 0;
+                let totalDebt = 0;
+                let totalPaid = 0;
+                let owingCount = 0;
+                let settledCount = 0;
+                const primaryCurrency = (state.people[0] && state.people[0].currency) || '$';
+
+                state.people.forEach((p) => {
+                    const stats = computePerson(p);
+                    totalRem += stats.remaining;
+                    totalDebt += stats.debt;
+                    totalPaid += stats.paid;
+                    if (stats.settled) settledCount += 1;
+                    else owingCount += 1;
+                });
+
+                const pct = totalDebt > 0
+                    ? Math.min(100, Math.max(0, Math.round((totalPaid / totalDebt) * 100)))
+                    : 100;
+
+                document.getElementById('val-sum-rem').textContent = formatMoney(totalRem, primaryCurrency);
+                document.getElementById('val-sum-debt').textContent = formatMoney(totalDebt, primaryCurrency);
+                document.getElementById('val-sum-paid').textContent = formatMoney(totalPaid, primaryCurrency);
+                document.getElementById('val-accounts-counts').textContent =
+                    `الحسابات: ${state.people.length} • متبقي: ${owingCount} • خالص: ${settledCount}`;
+                document.getElementById('val-collection-pct').textContent = `نسبة التسديد: ${pct}%`;
+                document.getElementById('val-collection-bar').style.width = `${pct}%`;
+
+                document.getElementById('btn-filter-all').textContent = `الكل (${state.people.length})`;
+                document.getElementById('btn-filter-owing').textContent = `عليه متبقي (${owingCount})`;
+                document.getElementById('btn-filter-settled').textContent = `خالص (${settledCount})`;
+
+                document.querySelectorAll('.filter-pill').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.filter === activeFilter);
+                });
+
+                updateSavedIndicator();
+
+                if (activePersonId) {
+                    document.getElementById('screen-main').classList.add('hidden');
+                    document.getElementById('screen-detail').classList.remove('hidden');
+                    renderDetailScreen();
+                } else {
+                    document.getElementById('screen-detail').classList.add('hidden');
+                    document.getElementById('screen-main').classList.remove('hidden');
+                    renderPeopleCards();
+                }
+            }
+
+            function renderPeopleCards() {
+                const container = document.getElementById('people-container');
+                const emptyBox = document.getElementById('empty-container');
+                container.replaceChildren();
+
+                const q = searchQuery.trim().toLowerCase();
+                const matches = state.people.filter((p) => {
+                    const stats = computePerson(p);
+                    if (activeFilter === 'OWING' && stats.settled) return false;
+                    if (activeFilter === 'SETTLED' && !stats.settled) return false;
+                    if (!q) return true;
+                    const nameMatch = String(p.name || '').toLowerCase().includes(q);
+                    const noteMatch = String(p.note || '').toLowerCase().includes(q);
+                    const itemMatch = stats.allItems.some((it) =>
+                        String(it.name || '').toLowerCase().includes(q)
+                    );
+                    const txMatch = Array.isArray(p.txs) && p.txs.some((tx) =>
+                        String((tx && tx.itemName) || '').toLowerCase().includes(q) ||
+                        String((tx && tx.paidItemName) || '').toLowerCase().includes(q) ||
+                        String((tx && tx.note) || '').toLowerCase().includes(q)
+                    );
+                    return nameMatch || noteMatch || itemMatch || txMatch;
+                });
+
+                if (matches.length === 0) {
+                    emptyBox.textContent = state.people.length === 0
+                        ? 'لا يوجد أشخاص بعد. اضغط "+ شخص جديد" لفتح سجل.'
+                        : 'لا توجد نتائج مطابقة للبحث أو الفلتر.';
+                    emptyBox.classList.remove('hidden');
+                    return;
+                }
+
+                emptyBox.classList.add('hidden');
+
+                matches.forEach((person) => {
+                    const stats = computePerson(person);
+                    const settled = stats.settled;
+
+                    const card = el('article', 'person-card');
+
+                    const head = el('div', 'person-header');
+                    const identity = el('div', 'person-identity');
+                    const initial = String(person.name || '؟').trim().charAt(0) || '؟';
+                    identity.appendChild(el('div', settled ? 'avatar-monogram settled' : 'avatar-monogram', initial));
+
+                    const leftInfo = el('div');
+                    leftInfo.style.minWidth = '0';
+                    leftInfo.style.flex = '1';
+                    leftInfo.appendChild(el('div', 'person-name', person.name));
+
+                    const metaParts = [];
+                    if (person.note) metaParts.push(person.note);
+                    if (person.updatedAt || person.createdAt) {
+                        metaParts.push(person.updatedAt || person.createdAt);
+                    }
+                    leftInfo.appendChild(el('div', 'person-meta', metaParts.join(' • ')));
+                    identity.appendChild(leftInfo);
+
+                    const topBtns = el('div', 'person-top-btns');
+                    const openBtn = el('button', 'btn-open-ledger', 'فتح السجل');
+                    openBtn.type = 'button';
+                    openBtn.dataset.action = 'open-ledger';
+                    openBtn.dataset.personId = person.id;
+
+                    const delBtn = el('button', 'btn-card-del', 'حذف');
+                    delBtn.type = 'button';
+                    delBtn.dataset.action = 'ask-delete';
+                    delBtn.dataset.personId = person.id;
+
+                    topBtns.appendChild(openBtn);
+                    topBtns.appendChild(delBtn);
+
+                    head.appendChild(identity);
+                    head.appendChild(topBtns);
+                    card.appendChild(head);
+
+                    const balBox = el('div', settled ? 'balance-box settled' : 'balance-box');
+                    const balTop = el('div', 'balance-top');
+                    balTop.appendChild(el('span', 'balance-lbl', settled ? 'خالص (0)' : 'المتبقي:'));
+                    const balAmt = el('span', 'balance-amount', formatMoney(stats.remaining, person.currency));
+                    balAmt.dir = 'ltr';
+                    balTop.appendChild(balAmt);
+                    balBox.appendChild(balTop);
+
+                    if (stats.debt > 0) {
+                        const pTrack = el('div', 'person-progress-track');
+                        const pFill = el('div', 'person-progress-fill');
+                        pFill.style.width = `${stats.progress}%`;
+                        pTrack.appendChild(pFill);
+                        balBox.appendChild(pTrack);
+                    }
+                    card.appendChild(balBox);
+
+                    const itemBox = el('div', 'item-highlight');
+                    const itemHead = el('div', 'item-highlight-head');
+                    itemHead.appendChild(el('span', '', `العناصر (${stats.allItems.length}):`));
+
+                    const addItemsInlineBtn = el('button', 'btn-add-more-inline', '+ إضافة عناصر');
+                    addItemsInlineBtn.type = 'button';
+                    addItemsInlineBtn.dataset.action = 'add-items';
+                    addItemsInlineBtn.dataset.personId = person.id;
+                    itemHead.appendChild(addItemsInlineBtn);
+                    itemBox.appendChild(itemHead);
+
+                    if (stats.allItems.length > 0) {
+                        const listWrap = el('div', 'pro-items-list');
+                        stats.allItems.forEach((it) => {
+                            listWrap.appendChild(buildProItemCard(it, person.currency));
+                        });
+                        itemBox.appendChild(listWrap);
+
+                        if (stats.itemsTotalPrice > 0) {
+                            const sumBar = el('div', 'items-total-bar');
+                            sumBar.appendChild(el('span', '', 'مجموع أسعار العناصر:'));
+                            const sumNum = el('span', '', formatMoney(stats.itemsTotalPrice, person.currency));
+                            sumNum.dir = 'ltr';
+                            sumBar.appendChild(sumNum);
+                            itemBox.appendChild(sumBar);
+                        }
+                    }
+                    card.appendChild(itemBox);
+
+                    const breakRow = el('div', 'breakdown-row');
+                    const debtSpan = el('span');
+                    debtSpan.append(document.createTextNode('الحساب / الجرد: '));
+                    const debtBold = el('strong', '', formatMoney(stats.debt, person.currency));
+                    debtBold.dir = 'ltr';
+                    debtSpan.appendChild(debtBold);
+
+                    const paidSpan = el('span');
+                    paidSpan.append(document.createTextNode('الواصل: '));
+                    const paidBold = el('strong', '', formatMoney(stats.paid, person.currency));
+                    paidBold.dir = 'ltr';
+                    paidSpan.appendChild(paidBold);
+
+                    breakRow.appendChild(debtSpan);
+                    breakRow.appendChild(paidSpan);
+                    card.appendChild(breakRow);
+
+                    const pair = el('div', 'action-pair');
+                    const addDebtBtn = el('button', 'btn-debt', '+ دين / جرد');
+                    addDebtBtn.type = 'button';
+                    addDebtBtn.dataset.action = 'tx-debt';
+                    addDebtBtn.dataset.personId = person.id;
+
+                    const addPayBtn = el('button', 'btn-pay', '+ واصل / تسديد');
+                    addPayBtn.type = 'button';
+                    addPayBtn.dataset.action = 'tx-pay';
+                    addPayBtn.dataset.personId = person.id;
+
+                    pair.appendChild(addDebtBtn);
+                    pair.appendChild(addPayBtn);
+                    card.appendChild(pair);
+
+                    container.appendChild(card);
+                });
+            }
+
+            function renderDetailScreen() {
+                const person = state.people.find((p) => p.id === activePersonId);
+                if (!person) {
+                    activePersonId = null;
+                    renderView();
+                    return;
+                }
+
+                const stats = computePerson(person);
+                const settled = stats.settled;
+
+                const avatar = document.getElementById('det-avatar');
+                avatar.textContent = String(person.name || '؟').trim().charAt(0) || '؟';
+                avatar.className = settled ? 'avatar-monogram settled' : 'avatar-monogram';
+
+                document.getElementById('det-name').textContent = person.name;
+                const metaItems = [];
+                if (person.note) metaItems.push(person.note);
+                if (person.createdAt) metaItems.push(person.createdAt);
+                document.getElementById('det-meta').textContent = metaItems.join(' • ');
+
+                const balBox = document.getElementById('det-bal-box');
+                balBox.className = settled ? 'balance-box settled' : 'balance-box';
+                document.getElementById('det-bal-lbl').textContent = settled ? 'خالص (0)' : 'المتبقي:';
+                document.getElementById('det-bal-val').textContent = formatMoney(stats.remaining, person.currency);
+                document.getElementById('det-progress-wrap').classList.toggle('hidden', stats.debt <= 0);
+                document.getElementById('det-progress-bar').style.width = `${stats.progress}%`;
+
+                document.getElementById('det-item-title').textContent = `العناصر (${stats.allItems.length}):`;
+                const cardsContainer = document.getElementById('det-item-cards');
+                cardsContainer.replaceChildren();
+                stats.allItems.forEach((it) => {
+                    cardsContainer.appendChild(buildProItemCard(it, person.currency));
+                });
+
+                const totalBar = document.getElementById('det-item-total');
+                totalBar.replaceChildren();
+                totalBar.appendChild(el('span', '', 'مجموع أسعار العناصر:'));
+                const totalVal = el('span', '', formatMoney(stats.itemsTotalPrice, person.currency));
+                totalVal.dir = 'ltr';
+                totalBar.appendChild(totalVal);
+
+                document.getElementById('det-debt-txt').textContent = `الحساب / الجرد: ${formatMoney(stats.debt, person.currency)}`;
+                document.getElementById('det-paid-txt').textContent = `الواصل: ${formatMoney(stats.paid, person.currency)}`;
+
+                const listNode = document.getElementById('det-tx-list');
+                listNode.replaceChildren();
+
+                const entries = Array.isArray(person.txs) ? [...person.txs].reverse() : [];
+                if (entries.length === 0) {
+                    listNode.appendChild(el('div', 'person-meta', 'لا توجد حركات مسجلة لهذا الشخص بعد.'));
+                    return;
+                }
+
+                entries.forEach((tx) => {
+                    const isDebt = tx.type === 'DEBT';
+                    const row = el('div', 'tx-entry');
+
+                    const left = el('div');
+                    const badges = el('div');
+                    badges.appendChild(
+                        el('span', isDebt ? 'badge-type debt' : 'badge-type pay', isDebt ? 'دين / جرد (+)' : 'واصل / تسديد (−)')
+                    );
+
+                    if (!isDebt && tx.paidItemName) {
+                        badges.appendChild(el('span', 'badge-item', `عن عنصر: ${tx.paidItemName}`));
+                    } else if (Array.isArray(tx.items) && tx.items.length > 0) {
+                        tx.items.forEach((rawIt) => {
+                            const norm = normalizeItemRecord(rawIt, tx.date);
+                            badges.appendChild(
+                                el(
+                                    'span',
+                                    'badge-item',
+                                    `${norm.name} • كمية ${formatNum(norm.qty)} • قطعة ${formatMoney(norm.unitPrice, person.currency)} • كامل ${formatMoney(norm.price, person.currency)}`
+                                )
+                            );
+                        });
+                    } else if (tx.itemName) {
+                        badges.appendChild(el('span', 'badge-item', tx.itemName));
+                    }
+                    left.appendChild(badges);
+
+                    if (tx.note) {
+                        left.appendChild(el('div', 'tx-note-main', tx.note));
+                    }
+
+                    const dtNode = el('div', 'tx-date-sub', tx.date || '');
+                    dtNode.dir = 'ltr';
+                    left.appendChild(dtNode);
+
+                    const right = el('div');
+                    right.style.textAlign = 'end';
+
+                    const amtNode = el(
+                        'div',
+                        isDebt ? 'tx-amt debt' : 'tx-amt pay',
+                        `${isDebt ? '+' : '−'}${formatMoney(tx.amount, person.currency)}`
+                    );
+                    amtNode.dir = 'ltr';
+                    right.appendChild(amtNode);
+
+                    const delBtn = el('button', 'btn-tx-del', 'حذف الحركة');
+                    delBtn.type = 'button';
+                    delBtn.dataset.action = 'ask-del-tx';
+                    delBtn.dataset.personId = person.id;
+                    delBtn.dataset.txId = tx.id;
+                    right.appendChild(delBtn);
+
+                    row.appendChild(left);
+                    row.appendChild(right);
+                    listNode.appendChild(row);
+                });
+            }
+
+            const modalNewPerson = document.getElementById('modal-new-person');
+            const modalEditPerson = document.getElementById('modal-edit-person');
+            const modalTx = document.getElementById('modal-tx');
+            const modalAddItems = document.getElementById('modal-add-items');
+            const modalDelete = document.getElementById('modal-delete');
+            const modalDeleteTx = document.getElementById('modal-delete-tx');
+            const modalResetAll = document.getElementById('modal-reset-all');
+            const modalTools = document.getElementById('modal-tools');
+
+            const syncNpItems = () => syncItemsSummary('np-items-rows', 'np-items-sum', 'np-amount');
+            const syncTxItems = () => syncItemsSummary('tx-items-rows', 'tx-items-sum', 'tx-amount');
+            const syncAiItems = () => syncItemsSummary('ai-items-rows', 'ai-items-sum', null);
+
+            function openNewPersonModal() {
+                document.getElementById('form-new-person').reset();
+                document.getElementById('np-currency').value = '$';
+                document.getElementById('np-entry-type').value = 'DEBT';
+                resetItemRows('np-items-rows', syncNpItems);
+                modalNewPerson.classList.remove('hidden');
+                setTimeout(() => document.getElementById('np-name').focus(), 40);
+            }
+
+            function openEditPersonModal(personId) {
+                const person = state.people.find((p) => p.id === personId);
+                if (!person) return;
+                document.getElementById('ep-id').value = person.id;
+                document.getElementById('ep-name').value = person.name || '';
+                document.getElementById('ep-note').value = person.note || '';
+                document.getElementById('ep-currency').value = person.currency || '$';
+                modalEditPerson.classList.remove('hidden');
+            }
+
+            function openTxModal(personId, presetType) {
+                const person = state.people.find((p) => p.id === personId);
+                if (!person) return;
+                document.getElementById('form-tx').reset();
+                document.getElementById('tx-person-id').value = person.id;
+                const typeVal = presetType === 'PAYMENT' ? 'PAYMENT' : 'DEBT';
+                document.getElementById('tx-type').value = typeVal;
+                document.getElementById('tx-date').value = nowInputDatetime();
+                resetItemRows('tx-items-rows', syncTxItems);
+                syncTxModalMode(typeVal, person);
+                modalTx.classList.remove('hidden');
+                setTimeout(() => document.getElementById('tx-amount').focus(), 40);
+            }
+
+            function openAddItemsModal(personId) {
+                const person = state.people.find((p) => p.id === personId);
+                if (!person) return;
+                document.getElementById('form-add-items').reset();
+                document.getElementById('ai-person-id').value = person.id;
+                document.getElementById('ai-add-to-debt').value = 'yes';
+                document.getElementById('ai-date').value = nowInputDatetime();
+                resetItemRows('ai-items-rows', syncAiItems);
+                modalAddItems.classList.remove('hidden');
+            }
+
+            function openDeleteModal(personId) {
+                const person = state.people.find((p) => p.id === personId);
+                if (!person) return;
+                const stats = computePerson(person);
+                deleteCandidateId = person.id;
+                document.getElementById('m-del-name').textContent = person.name;
+                document.getElementById('m-del-stats').textContent =
+                    `المتبقي: ${formatMoney(stats.remaining, person.currency)} • الحساب: ${formatMoney(stats.debt, person.currency)} • الواصل: ${formatMoney(stats.paid, person.currency)}`;
+                modalDelete.classList.remove('hidden');
+            }
+
+            function buildPersonStatement(person) {
+                const stats = computePerson(person);
+                const lines = [
+                    'سيد مراد — فلافل وانت ماشي',
+                    `كشف حساب: ${person.name}`,
+                    `التاريخ: ${nowFormatted()}`,
+                    `الحساب / الجرد: ${formatMoney(stats.debt, person.currency)}`,
+                    `الواصل: ${formatMoney(stats.paid, person.currency)}`,
+                    `المتبقي: ${formatMoney(stats.remaining, person.currency)}`,
+                    `العناصر (${stats.allItems.length}) — المجموع: ${formatMoney(stats.itemsTotalPrice, person.currency)}`,
+                    '------------------------'
+                ];
+                stats.allItems.forEach((it) => {
+                    const statusSuffix = it.price > 0
+                        ? (it.isPaidOff ? ' [مسدد بالكامل]' : (it.paid > 0 ? ` [واصل: ${formatMoney(it.paid, person.currency)} | متبقي: ${formatMoney(it.remaining, person.currency)}]` : ''))
+                        : '';
+                    lines.push(`• ${it.name} | كمية: ${formatNum(it.qty)} | سعر القطعة: ${formatMoney(it.unitPrice, person.currency)} | السعر الكامل: ${formatMoney(it.price, person.currency)}${statusSuffix} | شراء: ${it.date}`);
+                });
+                lines.push('------------------------');
+                (person.txs || []).forEach((tx) => {
+                    const kind = tx.type === 'DEBT' ? 'دين/جرد' : 'واصل';
+                    let txItems = '';
+                    if (tx.type === 'PAYMENT' && tx.paidItemName) {
+                        txItems = ` | عن عنصر: ${tx.paidItemName}`;
+                    } else if (Array.isArray(tx.items) && tx.items.length > 0) {
+                        txItems = ` | عناصر: ${tx.items.map((raw) => {
+                            const n = normalizeItemRecord(raw, tx.date);
+                            return `${n.name} (كمية ${formatNum(n.qty)} • قطعة ${formatMoney(n.unitPrice, person.currency)} • كامل ${formatMoney(n.price, person.currency)})`;
+                        }).join('، ')}`;
+                    } else if (tx.itemName) {
+                        txItems = ` | عنصر: ${tx.itemName}`;
+                    }
+                    lines.push(`${tx.date} | ${kind}: ${formatMoney(tx.amount, person.currency)}${txItems}${tx.note ? ' | ' + tx.note : ''}`);
+                });
+                return lines.join('\n');
+            }
+
+            function buildFullLedgerReport() {
+                let totalRem = 0;
+                let totalDebt = 0;
+                let totalPaid = 0;
+                let owingCount = 0;
+                let settledCount = 0;
+                const primaryCurrency = (state.people[0] && state.people[0].currency) || '$';
+
+                state.people.forEach((p) => {
+                    const s = computePerson(p);
+                    totalRem += s.remaining;
+                    totalDebt += s.debt;
+                    totalPaid += s.paid;
+                    if (s.settled) settledCount += 1;
+                    else owingCount += 1;
+                });
+                const pct = totalDebt > 0 ? Math.min(100, Math.round((totalPaid / totalDebt) * 100)) : 100;
+
+                const lines = [
+                    'سيد مراد — فلافل وانت ماشي',
+                    'التقرير المالي الشامل',
+                    `التاريخ: ${nowFormatted()}`,
+                    '========================',
+                    `إجمالي الحساب / الجرد: ${formatMoney(totalDebt, primaryCurrency)}`,
+                    `إجمالي الواصل: ${formatMoney(totalPaid, primaryCurrency)}`,
+                    `إجمالي المتبقي: ${formatMoney(totalRem, primaryCurrency)}`,
+                    `نسبة التسديد: ${pct}%`,
+                    `الحسابات (${state.people.length}): متبقي على ${owingCount} • خالص ${settledCount}`,
+                    '========================'
+                ];
+                state.people.forEach((p, idx) => {
+                    const s = computePerson(p);
+                    const status = s.settled ? 'خالص' : `متبقي ${formatMoney(s.remaining, p.currency)}`;
+                    lines.push(`${idx + 1}. ${p.name} — ${status} | حساب: ${formatMoney(s.debt, p.currency)} | واصل: ${formatMoney(s.paid, p.currency)}`);
+                });
+                return lines.join('\n');
+            }
+
+            function renderActivityLogs() {
+                const list = document.getElementById('tools-logs-list');
+                list.replaceChildren();
+                if (!Array.isArray(state.logs) || state.logs.length === 0) {
+                    list.appendChild(el('div', 'person-meta', 'لا توجد سجلات مؤرخة بعد.'));
+                    return;
+                }
+                state.logs.forEach((entry) => {
+                    const row = el('div', 'log-item');
+                    const txt = el('div', '', entry.text || '');
+                    txt.style.fontWeight = '800';
+                    const dt = el('div', 'tx-date-sub', entry.date || '');
+                    dt.dir = 'ltr';
+                    row.appendChild(txt);
+                    row.appendChild(dt);
+                    list.appendChild(row);
+                });
+            }
+
+            function openToolsModal(showLogsDirectly) {
+                const menu = document.getElementById('tools-menu');
+                const panel = document.getElementById('tools-logs-panel');
+                if (showLogsDirectly) {
+                    renderActivityLogs();
+                    menu.classList.add('hidden');
+                    panel.classList.remove('hidden');
+                } else {
+                    menu.classList.remove('hidden');
+                    panel.classList.add('hidden');
+                }
+                modalTools.classList.remove('hidden');
+            }
+
+            function exportJsonBackup() {
+                try {
+                    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `sayyid-murad-ledger-${nowFormatted().slice(0, 10)}.json`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    showToast('تم تحميل النسخة الاحتياطية');
+                } catch (err) {
+                    showToast('تعذر تصدير النسخة الاحتياطية');
+                }
+            }
+
+            document.addEventListener('click', (e) => {
+                const target = e.target instanceof Element ? e.target.closest('button, [data-action], [data-filter]') : null;
+                if (!target) return;
+
+                const id = target.id;
+                const action = target.dataset.action;
+                const pid = target.dataset.personId;
+
+                if (target.dataset.filter) {
+                    activeFilter = target.dataset.filter;
+                    renderView();
+                } else if (id === 'btn-new-person') {
+                    openNewPersonModal();
+                } else if (id === 'btn-open-backup') {
+                    openToolsModal(false);
+                } else if (id === 'btn-open-logs') {
+                    openToolsModal(true);
+                } else if (id === 'btn-view-logs') {
+                    renderActivityLogs();
+                    document.getElementById('tools-menu').classList.add('hidden');
+                    document.getElementById('tools-logs-panel').classList.remove('hidden');
+                } else if (id === 'btn-share-full-report') {
+                    shareOrCopyText('التقرير المالي — سيد مراد', buildFullLedgerReport(), 'تم نسخ التقرير الشامل');
+                } else if (id === 'btn-copy-full-report') {
+                    copyTextToClipboard(buildFullLedgerReport(), 'تم نسخ التقرير الشامل');
+                } else if (id === 'btn-export-json') {
+                    exportJsonBackup();
+                } else if (id === 'btn-open-reset-all') {
+                    modalResetAll.classList.remove('hidden');
+                } else if (id === 'btn-reset-cancel') {
+                    modalResetAll.classList.add('hidden');
+                } else if (id === 'btn-reset-confirm') {
+                    state = createInitialState();
+                    activePersonId = null;
+                    searchQuery = '';
+                    activeFilter = 'ALL';
+                    document.getElementById('inp-search').value = '';
+                    try {
+                        if (window.localStorage) window.localStorage.removeItem(STORAGE_KEY);
+                    } catch (err) {}
+                    clearIndexedDB();
+                    modalResetAll.classList.add('hidden');
+                    modalTools.classList.add('hidden');
+                    renderView();
+                    showToast('تم تصفير السجل وبدء صفحة نظيفة');
+                } else if (id === 'btn-tools-close') {
+                    modalTools.classList.add('hidden');
+                } else if (id === 'btn-back-main') {
+                    activePersonId = null;
+                    renderView();
+                } else if (id === 'btn-copy-statement') {
+                    const p = state.people.find((x) => x.id === activePersonId);
+                    if (p) copyTextToClipboard(buildPersonStatement(p), 'تم نسخ كشف الحساب');
+                } else if (id === 'btn-share-statement') {
+                    const p = state.people.find((x) => x.id === activePersonId);
+                    if (p) shareOrCopyText(`كشف حساب: ${p.name}`, buildPersonStatement(p), 'تم نسخ كشف الحساب');
+                } else if (id === 'btn-edit-person') {
+                    if (activePersonId) openEditPersonModal(activePersonId);
+                } else if (id === 'btn-detail-delete') {
+                    if (activePersonId) openDeleteModal(activePersonId);
+                } else if (id === 'btn-det-debt') {
+                    if (activePersonId) openTxModal(activePersonId, 'DEBT');
+                } else if (id === 'btn-det-pay') {
+                    if (activePersonId) openTxModal(activePersonId, 'PAYMENT');
+                } else if (id === 'btn-det-add-items' || id === 'btn-det-add-items-2') {
+                    if (activePersonId) openAddItemsModal(activePersonId);
+                } else if (id === 'btn-np-add-item-row') {
+                    document.getElementById('np-items-rows').appendChild(createItemRow('', '', '1', syncNpItems));
+                    syncNpItems();
+                } else if (id === 'btn-np-cancel') {
+                    modalNewPerson.classList.add('hidden');
+                } else if (id === 'btn-ep-cancel') {
+                    modalEditPerson.classList.add('hidden');
+                } else if (id === 'btn-tx-add-item-row') {
+                    document.getElementById('tx-items-rows').appendChild(createItemRow('', '', '1', syncTxItems));
+                    syncTxItems();
+                } else if (id === 'btn-fill-item-rem') {
+                    const fillVal = target.dataset.fillAmount;
+                    if (fillVal) {
+                        document.getElementById('tx-amount').value = fillVal;
+                    }
+                } else if (id === 'btn-tx-now') {
+                    document.getElementById('tx-date').value = nowInputDatetime();
+                } else if (id === 'btn-tx-cancel') {
+                    modalTx.classList.add('hidden');
+                } else if (id === 'btn-ai-add-item-row') {
+                    document.getElementById('ai-items-rows').appendChild(createItemRow('', '', '1', syncAiItems));
+                    syncAiItems();
+                } else if (id === 'btn-ai-now') {
+                    document.getElementById('ai-date').value = nowInputDatetime();
+                } else if (id === 'btn-ai-cancel') {
+                    modalAddItems.classList.add('hidden');
+                } else if (id === 'btn-del-cancel') {
+                    deleteCandidateId = null;
+                    modalDelete.classList.add('hidden');
+                } else if (id === 'btn-del-confirm') {
+                    if (!deleteCandidateId) return;
+                    const targetPerson = state.people.find((p) => p.id === deleteCandidateId);
+                    if (targetPerson) {
+                        const stats = computePerson(targetPerson);
+                        const stamp = nowFormatted();
+                        state.people = state.people.filter((p) => p.id !== deleteCandidateId);
+                        if (activePersonId === deleteCandidateId) activePersonId = null;
+                        appendLog(`${stamp} • حذف حساب: ${targetPerson.name} (المتبقي كان ${formatMoney(stats.remaining, targetPerson.currency)})`);
+                        persistState();
+                        renderView();
+                        showToast('تم حذف الشخص وحفظ التغيير');
+                    }
+                    deleteCandidateId = null;
+                    modalDelete.classList.add('hidden');
+                } else if (id === 'btn-deltx-cancel') {
+                    deleteTxCandidate = null;
+                    modalDeleteTx.classList.add('hidden');
+                } else if (id === 'btn-deltx-confirm') {
+                    if (deleteTxCandidate) {
+                        const person = state.people.find((p) => p.id === deleteTxCandidate.personId);
+                        if (person) {
+                            person.txs = (person.txs || []).filter((item) => item.id !== deleteTxCandidate.txId);
+                            person.updatedAt = nowFormatted();
+                            appendLog(`${nowFormatted()} • حذف حركة من سجل ${person.name}`);
+                            persistState();
+                            renderView();
+                            showToast('تم الحفظ وتحديث السجل');
+                        }
+                    }
+                    deleteTxCandidate = null;
+                    modalDeleteTx.classList.add('hidden');
+                } else if (action === 'open-ledger' && pid) {
+                    activePersonId = pid;
+                    renderView();
+                } else if (action === 'ask-delete' && pid) {
+                    openDeleteModal(pid);
+                } else if (action === 'add-items' && pid) {
+                    openAddItemsModal(pid);
+                } else if (action === 'tx-debt' && pid) {
+                    openTxModal(pid, 'DEBT');
+                } else if (action === 'tx-pay' && pid) {
+                    openTxModal(pid, 'PAYMENT');
+                } else if (action === 'ask-del-tx' && pid && target.dataset.txId) {
+                    deleteTxCandidate = { personId: pid, txId: target.dataset.txId };
+                    modalDeleteTx.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('tx-type').addEventListener('change', (e) => {
+                const pid = document.getElementById('tx-person-id').value;
+                const person = state.people.find((p) => p.id === pid);
+                syncTxModalMode(e.target.value, person);
+            });
+
+            document.getElementById('tx-pay-item-select').addEventListener('change', () => {
+                const pid = document.getElementById('tx-person-id').value;
+                const person = state.people.find((p) => p.id === pid);
+                updateSelectedPaymentItemInfo(person);
+            });
+
+            document.getElementById('form-new-person').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('np-name').value.trim();
+                const note = document.getElementById('np-note').value.trim();
+                const currency = document.getElementById('np-currency').value || '$';
+                const stamp = nowFormatted();
+                const items = readItemRows('np-items-rows', stamp);
+                const itemsSum = items.reduce((s, it) => s + (Number(it.price) || 0), 0);
+                const entryType = document.getElementById('np-entry-type').value === 'PAYMENT' ? 'PAYMENT' : 'DEBT';
+                const amtRaw = parseFloat(document.getElementById('np-amount').value);
+                const amount = Number.isFinite(amtRaw) && amtRaw > 0 ? amtRaw : itemsSum;
+
+                if (!name) {
+                    showToast('يرجى إدخال اسم الشخص');
+                    return;
+                }
+
+                const txs = [];
+                if (amount > 0 || items.length > 0) {
+                    txs.push({
+                        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                        type: entryType,
+                        amount: amount > 0 ? amount : 0,
+                        items,
+                        itemName: items.map((i) => `${i.name} (${formatNum(i.qty)})`).join('، '),
+                        itemPrice: itemsSum,
+                        note: note || (entryType === 'DEBT' ? 'دين / جرد' : 'واصل / تسديد'),
+                        date: stamp
+                    });
+                }
+
+                const newPerson = {
+                    id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name,
+                    note,
+                    currency,
+                    createdAt: stamp,
+                    updatedAt: stamp,
+                    items,
+                    txs
+                };
+
+                searchQuery = '';
+                activeFilter = 'ALL';
+                document.getElementById('inp-search').value = '';
+                state.people.unshift(newPerson);
+
+                const stats = computePerson(newPerson);
+                const itemsSummaryText = items.length > 0
+                    ? ` [${items.map((i) => `${i.name} (كمية ${formatNum(i.qty)} • قطعة ${formatMoney(i.unitPrice, currency)} • كامل ${formatMoney(i.price, currency)})`).join('، ')}]`
+                    : '';
+                appendLog(`${stamp} • إضافة شخص: ${name}${itemsSummaryText} • المتبقي: ${formatMoney(stats.remaining, currency)}`);
+
+                modalNewPerson.classList.add('hidden');
+                persistState();
+                renderView();
+                showToast('تم الحفظ وتحديث السجل');
+            });
+
+            document.getElementById('form-edit-person').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pid = document.getElementById('ep-id').value;
+                const person = state.people.find((p) => p.id === pid);
+                if (!person) return;
+                const name = document.getElementById('ep-name').value.trim();
+                if (!name) {
+                    showToast('يرجى إدخال اسم الشخص');
+                    return;
+                }
+                const oldName = person.name;
+                person.name = name;
+                person.note = document.getElementById('ep-note').value.trim();
+                person.currency = document.getElementById('ep-currency').value || '$';
+                person.updatedAt = nowFormatted();
+                appendLog(`${person.updatedAt} • تعديل بيانات: ${oldName} → ${name}`);
+                modalEditPerson.classList.add('hidden');
+                persistState();
+                renderView();
+                showToast('تم تحديث بيانات الحساب');
+            });
+
+            document.getElementById('form-tx').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pid = document.getElementById('tx-person-id').value;
+                const person = state.people.find((p) => p.id === pid);
+                if (!person) return;
+
+                const type = document.getElementById('tx-type').value === 'PAYMENT' ? 'PAYMENT' : 'DEBT';
+                const dateStr = parseDatetimeInput(document.getElementById('tx-date').value);
+                const amtRaw = parseFloat(document.getElementById('tx-amount').value);
+
+                if (type === 'PAYMENT') {
+                    const amount = Number.isFinite(amtRaw) && amtRaw > 0 ? amtRaw : 0;
+                    if (amount <= 0) {
+                        showToast('يرجى إدخال مقدار التسديد');
+                        return;
+                    }
+
+                    const paySelect = document.getElementById('tx-pay-item-select');
+                    const selectedOpt = paySelect.options[paySelect.selectedIndex];
+                    const paidItemId = selectedOpt && selectedOpt.value ? selectedOpt.value : '';
+                    const paidItemName = selectedOpt && selectedOpt.value ? (selectedOpt.dataset.itemName || '') : '';
+
+                    const note = document.getElementById('tx-note').value.trim() ||
+                        (paidItemName ? `تسديد عن: ${paidItemName}` : 'واصل / تسديد');
+
+                    if (!Array.isArray(person.txs)) person.txs = [];
+                    person.txs.push({
+                        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                        type: 'PAYMENT',
+                        amount,
+                        paidItemId,
+                        paidItemName,
+                        items: [],
+                        itemName: paidItemName ? `تسديد عن: ${paidItemName}` : '',
+                        itemPrice: 0,
+                        note,
+                        date: dateStr
+                    });
+                    person.updatedAt = dateStr;
+
+                    state.people = [person, ...state.people.filter((p) => p.id !== pid)];
+                    const stats = computePerson(person);
+                    const itemPart = paidItemName ? ` [عن عنصر: ${paidItemName}]` : '';
+                    appendLog(`${dateStr} • تسديد لـ ${person.name}${itemPart} (−${formatMoney(amount, person.currency)}) → المتبقي ${formatMoney(stats.remaining, person.currency)}`);
+
+                    modalTx.classList.add('hidden');
+                    persistState();
+                    renderView();
+                    showToast('تم تسجيل التسديد وتحديث السجل');
+                    return;
+                }
+
+                const items = readItemRows('tx-items-rows', dateStr);
+                const itemsSum = items.reduce((s, it) => s + (Number(it.price) || 0), 0);
+                const amount = Number.isFinite(amtRaw) && amtRaw > 0 ? amtRaw : itemsSum;
+                const note = document.getElementById('tx-note').value.trim() || 'دين / جرد';
+
+                if (amount <= 0 && items.length === 0) {
+                    showToast('يرجى إدخال مبلغ أو عنصر صحيح');
+                    return;
+                }
+
+                if (!Array.isArray(person.items)) person.items = collectPersonItems(person);
+                if (items.length > 0) person.items.push(...items);
+
+                if (!Array.isArray(person.txs)) person.txs = [];
+                person.txs.push({
+                    id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    type: 'DEBT',
+                    amount,
+                    items,
+                    itemName: items.map((i) => `${i.name} (${formatNum(i.qty)})`).join('، '),
+                    itemPrice: itemsSum,
+                    note,
+                    date: dateStr
+                });
+                person.updatedAt = dateStr;
+
+                state.people = [person, ...state.people.filter((p) => p.id !== pid)];
+                const stats = computePerson(person);
+                const itemsPart = items.length > 0
+                    ? ` [${items.map((i) => `${i.name} (كمية ${formatNum(i.qty)} • قطعة ${formatMoney(i.unitPrice, person.currency)} • كامل ${formatMoney(i.price, person.currency)})`).join('، ')}]`
+                    : '';
+                appendLog(`${dateStr} • ${person.name}${itemsPart} (+${formatMoney(amount, person.currency)}) → المتبقي ${formatMoney(stats.remaining, person.currency)}`);
+
+                modalTx.classList.add('hidden');
+                persistState();
+                renderView();
+                showToast('تم الحفظ وتحديث السجل');
+            });
+
+            document.getElementById('form-add-items').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pid = document.getElementById('ai-person-id').value;
+                const person = state.people.find((p) => p.id === pid);
+                if (!person) return;
+
+                const dateStr = parseDatetimeInput(document.getElementById('ai-date').value);
+                const newItems = readItemRows('ai-items-rows', dateStr);
+                if (newItems.length === 0) {
+                    showToast('يرجى إدخال عنصر واحد على الأقل');
+                    return;
+                }
+
+                const itemsSum = newItems.reduce((s, it) => s + (Number(it.price) || 0), 0);
+                const addToDebt = document.getElementById('ai-add-to-debt').value === 'yes';
+                const note = document.getElementById('ai-note').value.trim() || 'إضافة عناصر';
+
+                if (!Array.isArray(person.items)) person.items = collectPersonItems(person);
+                person.items.push(...newItems);
+
+                if (!Array.isArray(person.txs)) person.txs = [];
+                person.txs.push({
+                    id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    type: 'DEBT',
+                    amount: addToDebt ? itemsSum : 0,
+                    items: newItems,
+                    itemName: newItems.map((i) => `${i.name} (${formatNum(i.qty)})`).join('، '),
+                    itemPrice: itemsSum,
+                    note,
+                    date: dateStr
+                });
+                person.updatedAt = dateStr;
+
+                const stats = computePerson(person);
+                appendLog(`${dateStr} • إضافة عناصر لـ ${person.name}: [${newItems.map((i) => `${i.name} (كمية ${formatNum(i.qty)} • قطعة ${formatMoney(i.unitPrice, person.currency)} • كامل ${formatMoney(i.price, person.currency)})`).join('، ')}] • المتبقي ${formatMoney(stats.remaining, person.currency)}`);
+
+                modalAddItems.classList.add('hidden');
+                persistState();
+                renderView();
+                showToast('تم الحفظ وتحديث السجل');
+            });
+
+            document.getElementById('inp-import-json').addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const imported = JSON.parse(ev.target.result);
+                        if (!imported || !Array.isArray(imported.people)) {
+                            throw new Error('Invalid backup format');
+                        }
+                        state.people = imported.people;
+                        state.logs = Array.isArray(imported.logs) ? imported.logs : [];
+                        activePersonId = null;
+                        modalTools.classList.add('hidden');
+                        persistState();
+                        renderView();
+                        showToast('تمت استعادة النسخة الاحتياطية');
+                    } catch (err) {
+                        showToast('ملف النسخة الاحتياطية غير صالح');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            document.getElementById('inp-search').addEventListener('input', (e) => {
+                searchQuery = e.target.value || '';
+                renderPeopleCards();
+            });
+
+            const savedLS = loadFromLocalStorage();
+            if (savedLS && typeof savedLS === 'object' && Array.isArray(savedLS.people)) {
+                state.lastSaved = typeof savedLS.lastSaved === 'string' ? savedLS.lastSaved : nowFormatted();
+                state.people = savedLS.people;
+                state.logs = Array.isArray(savedLS.logs) ? savedLS.logs : [];
+            }
+
+            renderView();
+            persistState();
+
+            loadFromIndexedDB((idbData) => {
+                if (
+                    idbData &&
+                    Array.isArray(idbData.people) &&
+                    idbData.people.length > 0 &&
+                    state.people.length === 0
+                ) {
+                    state.people = idbData.people;
+                    state.logs = Array.isArray(idbData.logs) ? idbData.logs : [];
+                    renderView();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
